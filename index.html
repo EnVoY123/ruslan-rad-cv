@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruslan Rad — AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --bg: #FAFAF9;
+      --bg-alt: #F5F5F4;
+      --text: #1C1917;
+      --text-secondary: #78716C;
+      --accent: #6366F1;
+      --accent-hover: #4F46E5;
+      --accent-soft: #EEF2FF;
+      --accent-muted: #818CF8;
+      --border: #E7E5E4;
+      --tag-bg: #F5F5F4;
+      --tag-text: #57534E;
+      --tag-border: #E7E5E4;
+      --card-bg: #FFFFFF;
+      --shadow: 0 1px 2px rgba(28,25,23,0.04);
+      --ring: #6366F1;
+      --transition: 0.2s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1C1917;
+      --bg-alt: #292524;
+      --text: #F5F5F4;
+      --text-secondary: #A8A29E;
+      --accent: #A5B4FC;
+      --accent-hover: #C7D2FE;
+      --accent-soft: #1E1B4B;
+      --accent-muted: #818CF8;
+      --border: #3D3835;
+      --tag-bg: #292524;
+      --tag-text: #D6D3D1;
+      --tag-border: #3D3835;
+      --card-bg: #231F1E;
+      --shadow: 0 1px 2px rgba(0,0,0,0.2);
+      --ring: #A5B4FC;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      transition: background var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* -- Reduced motion -- */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    /* -- Focus -- */
+    :focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* -- Theme Toggle -- */
+    .theme-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition), transform 0.15s ease;
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* -- Layout -- */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* -- Hero -- */
+    .hero {
+      padding: 5rem 0 2.5rem;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .portrait {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      filter: grayscale(100%);
+      transition: filter 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent-muted);
+    }
+
+    .portrait:hover {
+      filter: grayscale(0%);
+    }
+
+    .hero-info h1 {
+      font-family: var(--font-heading);
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-info .role {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-line a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color var(--transition);
+      cursor: pointer;
+    }
+
+    .contact-line a:hover {
+      color: var(--accent);
+    }
+
+    .contact-sep {
+      color: var(--border);
+      user-select: none;
+    }
+
+    /* -- Divider -- */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+      background: linear-gradient(90deg, transparent, var(--accent-muted), transparent);
+      height: 1px;
+    }
+
+    /* -- Story -- */
+    .story p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+    }
+
+    .story p:first-child {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .story p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* -- Section -- */
+    .section {
+      padding: 0.5rem 0;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    /* -- Skills -- */
+    .skills-group {
+      margin-bottom: 1rem;
+    }
+
+    .skills-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-group-label {
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.5;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    /* -- Key Experience -- */
+    .exp-item {
+      margin-bottom: 2rem;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .exp-company {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .exp-date {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exp-role {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-context {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-item ul {
+      padding-left: 1rem;
+    }
+
+    .exp-item li {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      line-height: 1.6;
+    }
+
+    .exp-item li::marker {
+      color: var(--accent-muted);
+    }
+
+    /* -- Education -- */
+    .edu-item {
+      margin-bottom: 1.25rem;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+    }
+
+    .edu-school {
+      font-family: var(--font-heading);
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .edu-date {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edu-detail {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 0.1rem;
+    }
+
+    .edu-thesis {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-top: 0.15rem;
+      line-height: 1.5;
+    }
+
+    /* -- Languages -- */
+    .lang-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .lang-item span {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    /* -- CTA -- */
+    .cta {
+      margin-top: 1.5rem;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0.5rem 1.1rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      transition: background var(--transition), color var(--transition);
+      cursor: pointer;
+    }
+
+    .cta-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .cta-link:hover .cta-arrow {
+      stroke: var(--bg);
+    }
+
+    .cta-arrow {
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    .cta-link:hover .cta-arrow {
+      transform: translateX(3px);
+    }
+
+    /* -- Besides -- */
+    .besides-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    /* -- Photo Row -- */
+    .photo-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .photo-thumb {
+      flex: 1;
+      min-width: 0;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 10px;
+      filter: grayscale(30%);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .photo-thumb:hover {
+      filter: grayscale(0%);
+      transform: scale(1.04);
+      z-index: 1;
+    }
+
+    /* -- Footer -- */
+    .footer {
+      padding: 2.5rem 0 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* -- Entrance animation -- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* -- Responsive -- */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 3.5rem 0 2rem;
+      }
+      .hero-top {
+        gap: 1.25rem;
+      }
+      .portrait {
+        width: 88px;
+        height: 88px;
+      }
+      .hero-info h1 {
+        font-size: 1.75rem;
+      }
+      .exp-header,
+      .edu-header {
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .hero-info h1 {
+        font-size: 1.45rem;
+      }
+      .portrait {
+        width: 76px;
+        height: 76px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <!-- Sun icon (shown in dark mode) / Moon icon (shown in light mode) -->
+    <svg class="icon-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-top fade-in">
+        <img src="photo.jpeg" alt="Ruslan Rad" class="portrait" width="110" height="110">
+        <div class="hero-info">
+          <h1>Ruslan Rad</h1>
+          <div class="role">AI Engineer</div>
+        </div>
+      </div>
+      <div class="contact-line fade-in">
+        <span>Moscow</span>
+        <span class="contact-sep" aria-hidden="true">/</span>
+        <a href="mailto:rad19921@gmail.com">rad19921@gmail.com</a>
+        <span class="contact-sep" aria-hidden="true">/</span>
+        <a href="tel:+79119866851">+7 (911) 986-68-51</a>
+        <span class="contact-sep" aria-hidden="true">/</span>
+        <a href="https://t.me/dontbeshy214" target="_blank" rel="noopener">Telegram</a>
+        <span class="contact-sep" aria-hidden="true">/</span>
+        <a href="https://www.linkedin.com/in/ruslan-rad/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Story -->
+    <section class="story fade-in">
+      <p>Hey, I'm Ruslan.</p>
+      <p>I've been in tech and design since 2012, starting out as a UX/CX researcher with a strong foundation in design thinking and service design. I've worked across industries like banking, telecom, and oil and gas, and got to see how products and systems operate at scale.</p>
+      <p>Along the way, I wrote a couple of academic theses and edited a book on service design. I've also been lucky to travel quite a bit - visited 25+ countries, which definitely shaped how I see the world and approach problems.</p>
+      <p>Over time, I realized the world was shifting fast, and I wanted to evolve with it. So I made a deliberate pivot and dove deep into ML and AI.</p>
+      <p>For the past 3 years, I've been building myself into an independent AI engineer. Today, I design solution architectures, work hands-on with system design and development, and focus a lot on evaluation - making sure what we build actually works in the real world.</p>
+      <p>I know how to take a product from a rough idea to launch, prioritize what truly matters, and build roadmaps that are actually executable. I'm a big believer in iteration and have built many prototypes that saved engineers months of work.</p>
+      <p>I'm especially good at turning messy information into clear insights, connecting the dots, and explaining complex systems in a way that makes sense to others.</p>
+      <p>At the core, I just enjoy working with complex technical systems - breaking them down, understanding them deeply, and building them back up better.</p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Experience -->
+    <section class="section fade-in">
+      <div class="section-title">Key Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-company">MTS Web Services — AI Team</div>
+          <div class="exp-date">Sep 2024 — Present</div>
+        </div>
+        <div class="exp-role">AI Engineer</div>
+        <div class="exp-context">MTS - Russia's largest telecom and digital services company</div>
+        <ul>
+          <li>Leading RnD and product development of RIIL Bot - a Telegram/MAX messenger chatbot for GenZ audience with Agentic AI capabilities, currently in production serving 10K+ DAU</li>
+          <li>Designed and deployed multi-agent systems using LangChain, LangGraph, and Langflow with Deep Research, fact-checking, and image generation skills</li>
+          <li>Built real-time voice AI pipelines (VoiceTech): speech recognition/synthesis, translation, voice assistants for bookings, intelligent search - serving 5K+ daily active of business users</li>
+          <li>Implemented RAG architecture for enhanced response accuracy across product search and pharmacy search systems</li>
+          <li>Built a DevOps agent (OpenClaw-based) for autonomous model deployment on remote GPU servers - zero manual intervention</li>
+          <li>Conducted systematic LLM evaluations: A/B experiments on summarization, context retention, and fact-checking; set up Langfuse tracing for prod/dev</li>
+          <li>Integrated NER modules for parsing and validating unstructured data in production pipelines</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-company">Research Rocket</div>
+          <div class="exp-date">Sep 2023 — Sep 2024</div>
+        </div>
+        <div class="exp-role">Prompt Engineer</div>
+        <div class="exp-context">Own venture — AI-powered UX research tools</div>
+        <ul>
+          <li>Developed a prompt system for automatic user interview analysis, reducing processing time by 70%</li>
+          <li>Built an MVP product for automatic transcription and analysis of customer interviews</li>
+          <li>Implemented prompt quality evaluation system across multiple LLMs</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-company">Cloud.ru</div>
+          <div class="exp-date">Jul — Sep 2023</div>
+        </div>
+        <div class="exp-role">AI Engineer</div>
+        <div class="exp-context">Cloud platform by Russia's largest bank (Sber ecosystem)</div>
+        <ul>
+          <li>Integrated AI into UX research processes and developed methodology for qualitative data analysis using LLMs</li>
+        </ul>
+      </div>
+
+      <div class="cta fade-in">
+        <a href="https://www.linkedin.com/in/ruslan-rad/" target="_blank" rel="noopener" class="cta-link">
+          Check my LinkedIn profile
+          <svg viewBox="0 0 24 24" width="16" height="16" class="cta-arrow"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Skills -->
+    <section class="section fade-in">
+      <div class="section-title">Technical Skills</div>
+
+      <div class="skills-group">
+        <div class="skills-group-label">Languages</div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Go</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-group-label">Frameworks & Libraries</div>
+        <div class="tags">
+          <span class="tag">LangChain</span>
+          <span class="tag">LangGraph</span>
+          <span class="tag">Langflow</span>
+          <span class="tag">Hugging Face</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-group-label">AI / ML</div>
+        <div class="tags">
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Function Calling</span>
+          <span class="tag">NER</span>
+          <span class="tag">LLM Benchmarking</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-group-label">Models</div>
+        <div class="tags">
+          <span class="tag">Qwen family</span>
+          <span class="tag">OpenAI family</span>
+          <span class="tag">LLaMA family</span>
+          <span class="tag">Anthropic family</span>
+          <span class="tag">Yandex GPT</span>
+          <span class="tag">GigaChat</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-group-label">Evaluation</div>
+        <div class="tags">
+          <span class="tag">LLM-as-a-Judge</span>
+          <span class="tag">BERTScore</span>
+          <span class="tag">Cohen's Kappa</span>
+          <span class="tag">F1 / Recall / Precision</span>
+          <span class="tag">A/B Experiments</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-group-label">Observability</div>
+        <div class="tags">
+          <span class="tag">Langfuse</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <div class="skills-group-label">Tools & Infra</div>
+        <div class="tags">
+          <span class="tag">Git</span>
+          <span class="tag">Docker</span>
+          <span class="tag">MCP</span>
+          <span class="tag">Remote GPU Servers</span>
+          <span class="tag">API Orchestration</span>
+          <span class="tag">Codex</span>
+          <span class="tag">Claude Code</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Education -->
+    <section class="section fade-in">
+      <div class="section-title">Education</div>
+
+      <div class="edu-item">
+        <div class="edu-header">
+          <div class="edu-school">Aalto University & University of Trento</div>
+          <div class="edu-date">2015 — 2017</div>
+        </div>
+        <div class="edu-detail">Double Degree Program - Master's in Computer Science</div>
+        <div class="edu-thesis">Thesis: Online video recommendation system based on k-nearest neighbours algorithm</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-header">
+          <div class="edu-school">Saint Petersburg State University</div>
+          <div class="edu-date">2010 — 2015</div>
+        </div>
+        <div class="edu-detail">Applied Mathematics and Computer Science</div>
+        <div class="edu-thesis">Thesis: Search for equilibrium prices in a duopoly model (Hotelling model)</div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Languages -->
+    <section class="section fade-in">
+      <div class="section-title">Languages</div>
+      <div class="lang-list">
+        <div class="lang-item">Russian <span>(Native)</span></div>
+        <div class="lang-item">English <span>(C1)</span></div>
+        <div class="lang-item">Italian <span>(B2)</span></div>
+        <div class="lang-item">Spanish <span>(A2)</span></div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Besides the work -->
+    <section class="section fade-in">
+      <div class="section-title">Besides the work</div>
+      <p class="besides-text">Outside of work, I chase waves, play drums, study languages and history, kick a football around, and travel whenever I can.</p>
+
+      <div class="photo-row">
+        <img src="photos/4.jpeg" alt="Surfing" class="photo-thumb" style="object-position:55% 60%" loading="lazy">
+
+        <img src="photos/1.jpeg" alt="Bali cafe" class="photo-thumb" style="object-position:60% 55%" loading="lazy">
+        <img src="photos/2.jpeg" alt="Graduation" class="photo-thumb" style="object-position:center 30%" loading="lazy">
+
+      </div>
+    </section>
+
+    <footer class="footer fade-in">
+       2026
+    </footer>
+
+  </div>
+
+  <script>
+    // Theme
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateIcon(next);
+    }
+
+    function updateIcon(theme) {
+      document.querySelector('.icon-sun').style.display = theme === 'dark' ? 'block' : 'none';
+      document.querySelector('.icon-moon').style.display = theme === 'dark' ? 'none' : 'block';
+    }
+
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      updateIcon(theme);
+    })();
+
+    // Scroll fade-in (Intersection Observer)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+    // --- Digital Pet: Puppy ---
+    (function() {
+      const puppy = document.createElement('div');
+      puppy.className = 'puppy';
+      puppy.setAttribute('aria-label', 'Digital pet puppy');
+      puppy.innerHTML = `
+        <svg viewBox="0 0 80 80" width="64" height="64" class="puppy-svg">
+          <!-- Ears -->
+          <ellipse cx="22" cy="22" rx="10" ry="16" fill="#8B6F47" transform="rotate(-15 22 22)"/>
+          <ellipse cx="58" cy="22" rx="10" ry="16" fill="#8B6F47" transform="rotate(15 58 22)"/>
+          <ellipse cx="22" cy="22" rx="7" ry="12" fill="#C4A06A" transform="rotate(-15 22 22)"/>
+          <ellipse cx="58" cy="22" rx="7" ry="12" fill="#C4A06A" transform="rotate(15 58 22)"/>
+          <!-- Head -->
+          <ellipse cx="40" cy="40" rx="24" ry="22" fill="#C4A06A"/>
+          <!-- Eye whites -->
+          <ellipse cx="32" cy="36" rx="5.5" ry="6" fill="#fff"/>
+          <ellipse cx="48" cy="36" rx="5.5" ry="6" fill="#fff"/>
+          <!-- Pupils -->
+          <circle cx="33" cy="37" r="3" fill="#2C1810" class="puppy-pupil-l"/>
+          <circle cx="49" cy="37" r="3" fill="#2C1810" class="puppy-pupil-r"/>
+          <!-- Eye shine -->
+          <circle cx="34.5" cy="35.5" r="1.2" fill="#fff"/>
+          <circle cx="50.5" cy="35.5" r="1.2" fill="#fff"/>
+          <!-- Wink eyelid (hidden by default) -->
+          <line x1="43" y1="37" x2="53" y2="37" stroke="#C4A06A" stroke-width="13" stroke-linecap="round" class="puppy-wink" style="opacity:0"/>
+          <!-- Nose -->
+          <ellipse cx="40" cy="45" rx="4" ry="3" fill="#2C1810"/>
+          <!-- Nose shine -->
+          <ellipse cx="41.5" cy="44" rx="1.5" ry="1" fill="#5C4033" opacity="0.5"/>
+          <!-- Mouth -->
+          <path d="M36 48 Q40 53 44 48" stroke="#2C1810" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Tongue (hidden by default, shown on happy) -->
+          <ellipse cx="40" cy="52" rx="3" ry="4" fill="#E8828A" class="puppy-tongue" style="opacity:0"/>
+          <!-- Cheeks -->
+          <circle cx="24" cy="43" r="4" fill="#E8A0BF" opacity="0.3"/>
+          <circle cx="56" cy="43" r="4" fill="#E8A0BF" opacity="0.3"/>
+        </svg>
+        <div class="puppy-heart" aria-hidden="true">&#10084;</div>
+      `;
+      document.body.appendChild(puppy);
+
+      // Appear when user scrolls to bottom
+      let puppyShown = false;
+      window.addEventListener('scroll', () => {
+        if (puppyShown) return;
+        const scrolledToBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 60);
+        if (scrolledToBottom) {
+          puppyShown = true;
+          puppy.classList.add('puppy-visible');
+          setTimeout(() => doWink(), 800);
+        }
+      }, { passive: true });
+
+      // Wink animation
+      function doWink() {
+        const wink = puppy.querySelector('.puppy-wink');
+        wink.style.opacity = '1';
+        setTimeout(() => { wink.style.opacity = '0'; }, 220);
+        setTimeout(() => {
+          wink.style.opacity = '1';
+          setTimeout(() => { wink.style.opacity = '0'; }, 220);
+        }, 400);
+      }
+
+      // Periodic wink every 4-8s
+      setInterval(() => {
+        if (puppy.classList.contains('puppy-visible')) doWink();
+      }, 5000 + Math.random() * 3000);
+
+      // Click → heart + happy face
+      puppy.addEventListener('click', () => {
+        const heart = puppy.querySelector('.puppy-heart');
+        const tongue = puppy.querySelector('.puppy-tongue');
+        heart.classList.remove('puppy-heart-pop');
+        void heart.offsetWidth;
+        heart.classList.add('puppy-heart-pop');
+        tongue.style.opacity = '1';
+        setTimeout(() => { tongue.style.opacity = '0'; }, 1200);
+      });
+    })();
+  </script>
+
+  <style>
+    /* -- Puppy Pet -- */
+    .puppy {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 99;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px) scale(0.8);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .puppy-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .puppy:hover {
+      transform: translateY(-2px) scale(1.08);
+    }
+
+    .puppy:active {
+      transform: scale(0.95);
+    }
+
+    .puppy-svg {
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));
+    }
+
+    .puppy-wink {
+      transition: opacity 0.08s ease;
+    }
+
+    .puppy-tongue {
+      transition: opacity 0.2s ease;
+    }
+
+    /* Heart pop */
+    .puppy-heart {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      font-size: 1.4rem;
+      color: #E8828A;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .puppy-heart-pop {
+      animation: heartPop 0.9s ease forwards;
+    }
+
+    @keyframes heartPop {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0) translateY(0);
+      }
+      20% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.3) translateY(-8px);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1) translateY(-20px);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.8) translateY(-36px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .puppy { transition: opacity 0.01ms; }
+      .puppy-heart-pop { animation: none; }
+    }
+  </style>
+
+</body>
+</html>
